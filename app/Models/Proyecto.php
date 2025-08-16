@@ -12,6 +12,7 @@ class Proyecto extends Model
         'fecha_inicio',
         'estado',
         'responsable',
-        'monto'
+        'monto',
+        'create_by'
     ];
 }

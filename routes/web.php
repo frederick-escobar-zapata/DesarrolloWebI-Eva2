@@ -23,6 +23,8 @@ Route::get('/ActualizarProyectoId/{id}/{nombre}/{fecha_inicio}/{estado}/{respons
 // 5. mostrar proyecto por su Id -listo
 Route::get('/MostrarProyectosId/{id}', [App\Http\Controllers\RutaController::class, 'ctrlerMostrarProyectoId']);
 
-Route::get('/login', [AutenticacionController::class, 'FormularioLogin']);
-Route::get('/registro', [AutenticacionController::class, 'FormularioRegistro']);
+
+// aca tenemos las rutas para mostrar los formularios
+Route::get('/formulariologin', [AutenticacionController::class, 'FormularioLogin']);
+Route::get('/formularioregistro', [AutenticacionController::class, 'FormularioRegistro']);
 

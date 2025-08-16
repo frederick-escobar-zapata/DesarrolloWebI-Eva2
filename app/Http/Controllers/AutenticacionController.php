@@ -24,8 +24,8 @@ class AutenticacionController extends Controller
 
         // aca validamos los datos de entrada
         $validador = Validator::make($request->all(), [
-            'nombre' => 'required|string|max:255',
-            'apellido' => 'required|string|max:255',
+            'nombre' => ['required', 'string', 'max:255', 'regex:/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/'],
+            'apellido' => ['required', 'string', 'max:255', 'regex:/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/'],
             'rol' => 'required|string|max:50|in:admin,usuario',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
@@ -34,9 +34,11 @@ class AutenticacionController extends Controller
             'nombre.required' => 'El nombre es obligatorio.',
             'nombre.string' => 'El nombre debe ser una cadena de texto.',
             'nombre.max' => 'El nombre no debe exceder 255 caracteres.',
+            'nombre.regex' => 'El nombre solo puede contener letras y espacios.',
             'apellido.required' => 'El apellido es obligatorio.',
             'apellido.string' => 'El apellido debe ser una cadena de texto.',
             'apellido.max' => 'El apellido no debe exceder 255 caracteres.',
+            'apellido.regex' => 'El apellido solo puede contener letras y espacios.',
             'rol.required' => 'El rol es obligatorio.',
             'rol.string' => 'El rol debe ser una cadena de texto.',
             'rol.max' => 'El rol no debe exceder 50 caracteres.',
@@ -82,6 +84,10 @@ class AutenticacionController extends Controller
         $validador = Validator::make($request->all(), [
             'email' => 'required|string|email|max:255',
             'password' => 'required|string|min:8',
+        ], [
+            'password.required' => 'La contraseña es obligatoria.',
+            'password.string' => 'La contraseña debe ser una cadena de texto.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
         ]);
 
         // aca validamos si el validardor falla retornando un json con los errores
@@ -105,23 +111,30 @@ class AutenticacionController extends Controller
 
     public function getUser(Request $request)
     {
-
-        // aca obtenemos el usuario autenticado a partir del token JWT
         try {
             $user = JWTAuth::user();
-            return response()->json(['user' => $user], 200);
-
-            // aca si falla la obtencion del usuario, retornamos un mensaje de error
+            $token = JWTAuth::getToken();
+            $tokenString = $token ? $token->get() : null;
+            if ($request->wantsJson()) {
+                return response()->json(['user' => $user, 'token' => $tokenString], 200);
+            }
+            return view('me', ['user' => $user, 'token' => $tokenString]);
         } catch (JWTException $e) {
             return response()->json(['error' => 'No se pudo obtener el usuario'], 500);
         }
     }
 
     public function Logout(Request $request)
-    {   
-
-        // aca invalidamos el token JWT
-        JWTAuth::invalidate(JWTAuth::getToken());
-        return response()->json(['message' => 'Usuario desconectado con éxito'], 200);
+    {
+        try {
+            $token = JWTAuth::getToken();
+            if (!$token) {
+                return response()->json(['error' => 'Token no proporcionado'], 400);
+            }
+            JWTAuth::invalidate($token);
+            return response()->json(['message' => 'Usuario desconectado con éxito'], 200);
+        } catch (JWTException $e) {
+            return response()->json(['error' => 'No se pudo invalidar el token'], 500);
+        }
     }
 }

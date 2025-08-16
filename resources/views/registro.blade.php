@@ -73,11 +73,12 @@
             margin: 15px 0;
         }
         .welcome-section a {
-            color: #7a9a9a;
+            color: #1a3a3a;
             text-decoration: underline;
-            font-size: 14px;
-            margin: 2px 0;
+            font-size: 17px;
+            margin: 8px 0;
             display: block;
+            font-weight: bold;
         }
         .welcome-section .volver {
             margin-top: 15px;
@@ -111,8 +112,7 @@
             <div class="welcome-section">
                 <h2>Registro</h2>
                 <hr>
-                <a href="{{ url('/login') }}">¿Ya tienes cuenta? Inicia sesión</a>
-                <a href="#" class="volver">&lt; Volver</a>
+                <a href="/formulariologin">¿Ya tienes cuenta? Inicia sesión</a>
             </div>
         </div>
     </div>

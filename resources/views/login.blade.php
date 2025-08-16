@@ -73,15 +73,18 @@
             margin: 15px 0;
         }
         .welcome-section a {
-            color: #7a9a9a;
+            color: #1a3a3a;
             text-decoration: underline;
-            font-size: 14px;
-            margin: 2px 0;
+            font-size: 17px;
+            margin: 8px 0;
             display: block;
+            font-weight: bold;
         }
         .welcome-section .volver {
             margin-top: 15px;
-            font-size: 13px;
+            font-size: 15px;
+            color: #7a9a9a;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -100,7 +103,7 @@
                 <h2>Bienvenido</h2>
                 <hr>
                 <a href="#">¿Perdiste tu contraseña?</a>
-                <a href="#">¿No tienes Cuenta? Regístrate</a>
+                <a href="/formularioregistro">¿No tienes Cuenta? Regístrate</a>
                 <a href="#" class="volver">&lt; Volver</a>
             </div>
         </div>

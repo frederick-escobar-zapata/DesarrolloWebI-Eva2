@@ -6,21 +6,19 @@ use App\Http\Controllers\AutenticacionController;
 use App\Http\Middleware\AutenticacionUsuario;
 
 // rutas publicas
-
+// aca las ruta POST para iniciar sesión (login), retorna un token JWT si las credenciales son correctas
 Route::post('/login', [AutenticacionController::class, 'Login'])->name('login');
-Route::post('/registro', [AutenticacionController::class, 'Registro'])->name('registro');
-Route::get('/formulariologin', [AutenticacionController::class, 'FormularioLogin']);
-Route::get('/formularioregistro', [AutenticacionController::class, 'FormularioRegistro']);
 
-//rutas privadas
+// aca las ruta POST para registrar un nuevo usuario, retorna mensaje de éxito o errores de validación
+Route::post('/registro', [AutenticacionController::class, 'Registro'])->name('registro');
+
+// rutas privadas
+// Grupo de rutas protegidas por el middleware AutenticacionUsuario (requieren token JWT)
 Route::middleware([AutenticacionUsuario::class])->group(function () {
     Route::controller(AutenticacionController::class)->group(function () {
+        // Ruta POST para cerrar sesión (logout), invalida el token JWT
         Route::post('logout', 'logout');
+        // Ruta GET para obtener los datos del usuario autenticado
         Route::get('me', 'getUser');
-    });
-    Route::get('/me', function (Request $request) {
-        $user = auth()->user();
-        $token = $request->bearerToken();
-        return view('me', compact('user', 'token'));
     });
 });
